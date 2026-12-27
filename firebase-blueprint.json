@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shop owner profile and active business pointer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Owner full name" },
+        "phoneNumber": { "type": "string", "description": "Optional phone number" },
+        "email": { "type": "string", "description": "Optional email address" },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"], "description": "Preferred UI and voice language" },
+        "activeBusinessId": { "type": "string", "description": "Currently active business ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "name", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Isolated business entity owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "businessName": { "type": "string", "description": "Shop or business name" },
+        "category": { "type": "string", "description": "Business category (e.g., Grocery, Pharmacy)" },
+        "address": { "type": "string", "description": "Optional business address" },
+        "phoneNumber": { "type": "string", "description": "Optional business phone" },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"] },
+        "openingCash": { "type": "number", "description": "Opening cash balance in BDT" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "category", "preferredLanguage", "openingCash", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item with purchase cost, selling price, and stock count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "sku": { "type": "string" },
+        "unit": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "openingStock": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "businessId",
+        "nameBn",
+        "unit",
+        "purchasePrice",
+        "sellingPrice",
+        "stockQuantity",
+        "lowStockThreshold",
+        "openingStock",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier ledger account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "balanceDue": { "type": "number" },
+        "totalVolume": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "name", "partyType", "balanceDue", "totalVolume", "createdAt", "updatedAt"]
+    },
+    "AccountingTransaction": {
+      "title": "AccountingTransaction",
+      "description": "Double-entry financial transaction record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "clientTxId": { "type": "string" },
+        "txType": {
+          "type": "string",
+          "enum": [
+            "SALE",
+            "PURCHASE",
+            "EXPENSE",
+            "INCOME",
+            "CUSTOMER_PAYMENT",
+            "SUPPLIER_PAYMENT",
+            "LOAN_TAKEN",
+            "LOAN_REPAYMENT",
+            "OWNER_DEPOSIT",
+            "OWNER_WITHDRAWAL",
+            "INVENTORY_ADJUSTMENT"
+          ]
+        },
+        "amount": { "type": "number" },
+        "cogsAmount": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BANK", "BKASH", "NAGAD", "DUE"] },
+        "txDateMillis": { "type": "integer" },
+        "voided": { "type": "boolean" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "category": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "businessId",
+        "clientTxId",
+        "txType",
+        "amount",
+        "cogsAmount",
+        "quantity",
+        "unitPrice",
+        "paidAmount",
+        "dueAmount",
+        "paymentMethod",
+        "txDateMillis",
+        "voided",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable transaction audit history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "action": { "type": "string", "enum": ["CREATE", "UPDATE", "DELETE", "VOID"] },
+        "summary": { "type": "string" },
+        "previousAmount": { "type": "number" },
+        "newAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "transactionId", "action", "summary", "previousAmount", "newAmount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Shop owner profile document isolated by userId."
+    },
+    "/users/{userId}/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Business profiles owned by the user."
+    },
+    "/users/{userId}/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Business inventory catalog."
+    },
+    "/users/{userId}/businesses/{businessId}/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Business customers and suppliers."
+    },
+    "/users/{userId}/businesses/{businessId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/AccountingTransaction" },
+      "description": "Business accounting transactions."
+    },
+    "/users/{userId}/businesses/{businessId}/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit log entries for business transactions."
+    }
+  }
+}

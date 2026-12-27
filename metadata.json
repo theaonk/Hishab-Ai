@@ -1,0 +1,6 @@
+{
+  "name": "Hishab AI",
+  "description": "Bangla voice-first AI business accounting application for Bangladeshi SMEs with double-entry ledger, inventory, and financial insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
